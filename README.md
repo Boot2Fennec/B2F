@@ -1,6 +1,6 @@
 # Boot to Fennec (B2F)
 
-Boot to Gecko aims to create a complete, standalone operating system for the open web.
+Boot to Fennec aims to create a complete, standalone operating system for the open web.
 
 You can read more about B2G here:
 
