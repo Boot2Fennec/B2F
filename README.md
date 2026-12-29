@@ -1,28 +1,36 @@
-# Boot to Fennec (B2F)
+# B2F
 
-Boot to Fennec aims to create a complete, standalone operating system for the open web.
+**Boot to Fennec (B2F)** is a community project modernizing the Firefox OS / Boot to Gecko (B2G) codebase for current open-web and mobile development.
 
-You can read more about B2G here:
+This repository is an early fork of Mozilla's archived B2G build meta-project. It is not yet a bootable, modern OS release. The original build scripts target obsolete Android, Gecko, and Gaia revisions and supported devices.
 
-  http://wiki.mozilla.org/B2G
-  https://developer.mozilla.org/en-US/docs/Mozilla/B2G_OS
+## Project status
 
-follow us on twitter: @Boot2Gecko
+B2F currently contains the original B2G build orchestration. Modernization work will proceed in stages:
 
-  http://twitter.com/Boot2Gecko
+1. Replace obsolete source and toolchain assumptions.
+2. Establish reproducible builds and automated checks.
+3. Separate the build system from the historic supported-device list.
+4. Update Gecko and Gaia dependencies to maintained open-web technology stacks.
+5. Add a modern, supported reference target.
 
-join the Mozilla Platform mailing list:
+## Scope
 
-  http://groups.google.com/group/mozilla.dev.platform
+The primary goals are to:
 
-and talk to us on IRC:
+- preserve the open-web application model;
+- document what can be realistically maintained or replaced;
+- prefer modern Linux, Android, web, and build-tool interfaces;
+- avoid representing experimental work as a supported release.
 
-  #B2G on irc.mozilla.org
+## Repository layout
 
-or Telegram:
+- `config.sh` selects source manifests and syncs the historical component repositories.
+- `build.sh` configures and builds Gecko, Gonk, Gaia, and device support.
+- `setup.sh` initializes the build environment.
+- `test.sh` contains the original test entry points.
+- `scripts/` and `tools/` contain build and device helpers.
 
-  https://telegram.me/B2GOS
+## Contributing
 
-Discuss with Developers:
-
-  Discourse: https://discourse.mozilla-community.org/c/b2g-os-participation
+Development should begin with documentation, build-system portability, and dependency inventory. Avoid adding support for an arbitrary hardware target until the source stack is reproducible and the supported toolchain is documented.
